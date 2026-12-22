@@ -8,18 +8,18 @@ that the text carries no control characters.
 
 import os
 
-ENTRY = """Good Girl, Inspired: Kitchen Perfumery (30.0 g)
-Original inspired-by blend, not the proprietary formula. Cosmetic-grade pre-diluted accords/absolutes, within supplier limits; never raw bitter-almond oil.
-OPENING: almond accord 0.6 g, coffee absolute 0.7 g (1.3 g).
-HEART: tuberose absolute 0.6 g, jasmine sambac absolute 0.5 g (1.1 g).
-BASE: cacao absolute 0.5 g, tonka bean absolute 0.7 g, vanilla absolute 0.9 g (2.1 g).
-Scent 4.5 g + perfumer's alcohol 25.5 g = 30.0 g (15%).
-Bright tuberose-jasmine heart, coffee-cacao middle, sweet almond-tonka-vanilla base.
-1. Gloves on, ventilated, no flame nearby. Tare a clean glass bottle on a 0.1 g scale.
-2. Weigh base, heart, then opening; swirl after each.
-3. Add alcohol, cap, shake 30 seconds, label ingredients/date.
-4. Macerate 14 days dark, shaking daily; cure/rest 3 days; test on paper.
-Patch test: one drop inside the elbow, wait 24 hours; do not use if red, itchy or stinging. Keep from flame, eyes, broken skin and children; do not drink."""
+ENTRY = """Good Girl-Inspired Perfumery (50.0 g, 20%)
+Original inspired-by blend, not proprietary formula. Cosmetic-grade pre-diluted accords/absolutes, within supplier limits; never raw bitter-almond oil.
+OPENING 2.0 g (20%): almond accord 1.0 g, coffee absolute 1.0 g.
+HEART 3.4 g (34%): tuberose absolute 1.8 g, jasmine sambac absolute 1.6 g.
+BASE 4.6 g (46%): cacao absolute 0.8 g, tonka bean absolute 1.6 g, vanilla absolute 2.2 g.
+Scent 10.0 g + perfumer's alcohol 40.0 g = 50.0 g (20%).
+Almond-coffee opening, bright dominant tuberose-jasmine heart, coffee-cacao depth, sweet tonka-vanilla base.
+1. Gloves on, ventilated, no flame. Tare clean glass bottle on 0.1 g scale.
+2. Weigh vanilla, tonka, cacao, jasmine, tuberose, coffee, almond; swirl after each.
+3. Add alcohol, cap, shake 30 seconds, label/date.
+4. Macerate 14 days dark, shaking daily; cure 3 days; paper test.
+Patch test: one drop inside elbow, wait 24 hours; skip if red/itchy/stinging. Avoid flame/eyes/broken skin/children; do not drink."""
 
 NOTES = [
     "almond",
@@ -32,21 +32,21 @@ NOTES = [
 ]
 
 # Scent grams in note order above, plus the perfumer's alcohol.
-SCENT_GRAMS = [0.6, 0.7, 0.6, 0.5, 0.7, 0.5, 0.9]
-ALCOHOL_GRAMS = 25.5
+SCENT_GRAMS = [1.0, 1.0, 1.8, 1.6, 1.6, 0.8, 2.2]
+ALCOHOL_GRAMS = 40.0
 
 EXPECTED_FRAGMENTS = [
-    "almond accord 0.6 g",
-    "coffee absolute 0.7 g",
-    "tuberose absolute 0.6 g",
-    "jasmine sambac absolute 0.5 g",
-    "tonka bean absolute 0.7 g",
-    "cacao absolute 0.5 g",
-    "vanilla absolute 0.9 g",
-    "Scent 4.5 g",
-    "alcohol 25.5 g = 30.0 g",
+    "almond accord 1.0 g",
+    "coffee absolute 1.0 g",
+    "tuberose absolute 1.8 g",
+    "jasmine sambac absolute 1.6 g",
+    "tonka bean absolute 1.6 g",
+    "cacao absolute 0.8 g",
+    "vanilla absolute 2.2 g",
+    "Scent 10.0 g",
+    "alcohol 40.0 g = 50.0 g",
     "Macerate 14 days",
-    "cure/rest 3 days",
+    "cure 3 days",
     "Patch test",
     "wait 24 hours",
 ]
@@ -65,11 +65,11 @@ def validate(text):
         if fragment not in text:
             raise ValueError("missing fragment: " + fragment)
     scent_total = round(sum(SCENT_GRAMS), 1)
-    if scent_total != 4.5:
-        raise ValueError("scent total is not 4.5 g: " + str(scent_total))
+    if scent_total != 10.0:
+        raise ValueError("scent total is not 10.0 g: " + str(scent_total))
     grand_total = round(scent_total + ALCOHOL_GRAMS, 1)
-    if grand_total != 30.0:
-        raise ValueError("grand total is not 30.0 g: " + str(grand_total))
+    if grand_total != 50.0:
+        raise ValueError("grand total is not 50.0 g: " + str(grand_total))
     for char in text:
         code = ord(char)
         if (code < 32 and code != 10) or code == 127:
