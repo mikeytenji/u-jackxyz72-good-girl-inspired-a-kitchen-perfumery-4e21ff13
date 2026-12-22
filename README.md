@@ -7,8 +7,8 @@
 A tiny program that writes one short DIY perfume recipe inspired by the
 public notes of Carolina Herrera Good Girl — almond, coffee, tuberose,
 jasmine sambac, tonka bean, cacao and vanilla. The recipe gives grams
-per ingredient for a 30.0 g batch (4.5 g scent + 25.5 g perfumer's
-alcohol), beginner mixing steps, 14 days of maceration plus a 3-day
+per ingredient for a 50.0 g batch (10.0 g scent + 40.0 g perfumer's
+alcohol, 20%), beginner mixing steps, 14 days of maceration plus a 3-day
 cure/rest, and patch-test safety guidance, all within 1000 characters.
 
 It is an original inspired-by blend, not the proprietary formula, and it

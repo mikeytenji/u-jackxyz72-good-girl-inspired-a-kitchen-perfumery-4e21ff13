@@ -8,16 +8,16 @@ that the text carries no control characters.
 
 import os
 
-ENTRY = """Good Girl-Inspired Perfumery (50.0 g, 20%)
-Original inspired-by blend, not proprietary formula. Cosmetic-grade pre-diluted accords/absolutes, within supplier limits; never raw bitter-almond oil.
-OPENING 2.0 g (20%): almond accord 1.0 g, coffee absolute 1.0 g.
-HEART 3.4 g (34%): tuberose absolute 1.8 g, jasmine sambac absolute 1.6 g.
-BASE 4.6 g (46%): cacao absolute 0.8 g, tonka bean absolute 1.6 g, vanilla absolute 2.2 g.
+ENTRY = """Good Girl-Inspired Kitchen Perfume (50.0 g, 20%)
+Original inspired-by blend. Cosmetic-grade pre-diluted accords/absolutes, within supplier limits; never raw bitter-almond oil.
+HEART 3.6 g (36%): tuberose absolute 2.0 g, jasmine sambac absolute 1.6 g.
+MIDDLE 2.0 g (20%): coffee absolute 1.2 g, cacao absolute 0.8 g.
+BASE 4.4 g (44%): almond accord 1.0 g, tonka bean absolute 1.4 g, vanilla absolute 2.0 g.
 Scent 10.0 g + perfumer's alcohol 40.0 g = 50.0 g (20%).
-Almond-coffee opening, bright dominant tuberose-jasmine heart, coffee-cacao depth, sweet tonka-vanilla base.
+Bright dominant tuberose-jasmine heart, coffee-cacao middle, sweet almond-tonka-vanilla base.
 1. Gloves on, ventilated, no flame. Tare clean glass bottle on 0.1 g scale.
-2. Weigh vanilla, tonka, cacao, jasmine, tuberose, coffee, almond; swirl after each.
-3. Add alcohol, cap, shake 30 seconds, label/date.
+2. Weigh vanilla, tonka, almond, cacao, coffee, jasmine, tuberose; swirl after each. Check: 10.0 g.
+3. Add alcohol to 50.0 g, cap, shake 30 seconds, label/date.
 4. Macerate 14 days dark, shaking daily; cure 3 days; paper test.
 Patch test: one drop inside elbow, wait 24 hours; skip if red/itchy/stinging. Avoid flame/eyes/broken skin/children; do not drink."""
 
@@ -32,17 +32,22 @@ NOTES = [
 ]
 
 # Scent grams in note order above, plus the perfumer's alcohol.
-SCENT_GRAMS = [1.0, 1.0, 1.8, 1.6, 1.6, 0.8, 2.2]
+SCENT_GRAMS = [1.0, 1.2, 2.0, 1.6, 1.4, 0.8, 2.0]
 ALCOHOL_GRAMS = 40.0
 
 EXPECTED_FRAGMENTS = [
+    "HEART 3.6 g (36%)",
+    "MIDDLE 2.0 g (20%)",
+    "BASE 4.4 g (44%)",
     "almond accord 1.0 g",
-    "coffee absolute 1.0 g",
-    "tuberose absolute 1.8 g",
+    "coffee absolute 1.2 g",
+    "tuberose absolute 2.0 g",
     "jasmine sambac absolute 1.6 g",
-    "tonka bean absolute 1.6 g",
+    "tonka bean absolute 1.4 g",
     "cacao absolute 0.8 g",
-    "vanilla absolute 2.2 g",
+    "vanilla absolute 2.0 g",
+    "Check: 10.0 g",
+    "Add alcohol to 50.0 g",
     "Scent 10.0 g",
     "alcohol 40.0 g = 50.0 g",
     "Macerate 14 days",
